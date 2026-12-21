@@ -74,10 +74,6 @@ class Flock(models.Model):
         settings = FarmSettings.objects.filter(owner=self.owner).first()
         return settings.egg_price if settings else Decimal("0")
 
-    @property
-    def egg_income(self):
-        return self.total_eggs * self.egg_price
-
     # ---- money ----
     @property
     def sales_income(self):
@@ -94,7 +90,18 @@ class Flock(models.Model):
 
     @property
     def profit(self):
-        return self.egg_income + self.sales_income - self.total_expenses
+        return self.egg_sales_income + self.sales_income - self.total_expenses
+    @property
+    def eggs_sold(self):
+        return _sum(self.egg_sales.all(), "quantity")
+
+    @property
+    def eggs_in_stock(self):
+        return self.total_eggs - self.eggs_sold
+
+    @property
+    def egg_sales_income(self):
+        return sum((s.amount for s in self.egg_sales.all()), Decimal("0"))
 
 
 class BirdAddition(models.Model):
@@ -121,11 +128,50 @@ class EggCollection(models.Model):
         ordering = ["-date"]
 
     def clean(self):
-        if self.flock_id and self.flock.bird_type != "EGG":
+        if not self.flock_id:
+            return
+        if self.flock.bird_type != "EGG":
             raise ValidationError("Eggs can only be recorded for Egg flocks.")
+        if self.pk and self.quantity is not None:
+            old = type(self).objects.get(pk=self.pk)
+            if self.flock.eggs_in_stock - old.quantity + self.quantity < 0:
+                raise ValidationError(
+                    "That would leave fewer eggs in stock than have already been sold."
+                )
 
     def __str__(self):
         return f"{self.quantity} eggs from {self.flock} on {self.date}"
+
+
+class EggSale(models.Model):
+    EGGS_PER_TRAY = 30
+
+    flock = models.ForeignKey(Flock, on_delete=models.CASCADE, related_name="egg_sales")
+    date = models.DateField()
+    quantity = models.PositiveIntegerField()  # single eggs sold
+    price_per_tray = models.DecimalField(max_digits=10, decimal_places=2)
+
+    class Meta:
+        ordering = ["-date"]
+
+    @property
+    def amount(self):
+        value = Decimal(self.quantity) * self.price_per_tray / self.EGGS_PER_TRAY
+        return value.quantize(Decimal("0.01"))
+
+    def clean(self):
+        if not self.flock_id or self.quantity is None:
+            return
+        if self.flock.bird_type != "EGG":
+            raise ValidationError("Egg sales can only be recorded for Egg flocks.")
+        available = self.flock.eggs_in_stock
+        if self.pk:  # editing: give back this record's old amount first
+            available += type(self).objects.get(pk=self.pk).quantity
+        if self.quantity > available:
+            raise ValidationError(f"Only {available} eggs in stock for this flock.")
+
+    def __str__(self):
+        return f"{self.quantity} eggs sold from {self.flock} on {self.date}"
 
 
 class _ReducesBirds(models.Model):

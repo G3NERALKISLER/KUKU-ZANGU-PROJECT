@@ -1,12 +1,12 @@
 from django.contrib import admin
 
 from .models import (
-    BirdAddition, Breed, ChickenSale, EggCollection,
+    BirdAddition, Breed, ChickenSale, EggCollection, EggSale,
     Expense, FarmSettings, Flock, Mortality,
 )
 
 admin.site.register(
-    [Breed, FarmSettings, BirdAddition, EggCollection, Mortality, ChickenSale, Expense]
+    [Breed, FarmSettings, BirdAddition, EggCollection, Mortality, ChickenSale, Expense, EggSale]
 )
 
 

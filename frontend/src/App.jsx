@@ -1,10 +1,11 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
+import FlockDetail from "./pages/FlockDetail";
+import FlockForm from "./pages/FlockForm";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import FlockForm from "./pages/FlockForm";
-import FlockDetail from "./pages/FlockDetail";
 
 export default function App() {
   return (
@@ -12,37 +13,18 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route
-        path="/"
         element={
           <ProtectedRoute>
-            <Dashboard />
+            <Layout />
           </ProtectedRoute>
         }
-      />
-      <Route
-        path="/flocks/new"
-        element={
-          <ProtectedRoute>
-            <FlockForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/flocks/:id/edit"
-        element={
-          <ProtectedRoute>
-            <FlockForm />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/flocks/:id"
-        element={
-          <ProtectedRoute>
-            <FlockDetail />
-          </ProtectedRoute>
-        }
-      />
+      >
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/flocks/new" element={<FlockForm />} />
+        <Route path="/flocks/:id" element={<FlockDetail />} />
+        <Route path="/flocks/:id/edit" element={<FlockForm />} />
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

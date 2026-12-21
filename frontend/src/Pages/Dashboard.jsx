@@ -53,10 +53,9 @@ export default function Dashboard() {
   return (
     <div className="page">
       <div className="topbar">
-        <h1>KUKU ZANGU</h1>
+        <h1>MY BIRDS</h1>
         <div className="actions">
           <Link to="/flocks/new" className="button">Add flock</Link>
-          <button onClick={logout}>Log out</button>
         </div>
       </div>
 

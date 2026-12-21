@@ -8,6 +8,7 @@ body {
 }
 .page { max-width: 960px; margin: 0 auto; padding: 16px; }
 .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.topbar h1 { margin: 0; font-size: 18px; }
 .actions { display: flex; gap: 8px; align-items: center; }
 .muted { color: #666; font-size: 14px; }
 .negative { color: crimson; }
@@ -109,3 +110,36 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .records th, .records td { text-align: left; padding: 8px; border-bottom: 1px solid #eee; }
 .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
 .record-form .field.wide { flex: 1; min-width: 200px; }
+.chart-card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin: 16px 0; }
+.chart-card h3 { margin: 0 0 8px; font-size: 16px; }
+/* navigation bar */
+.navbar { background: #2e7d32; color: #fff; }
+.navbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { color: #fff; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; margin-right: auto; font-size: 24px; }
+.navbar nav { display: flex; gap: 16px; }
+.navbar nav a { color: #cfe8d0; text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.navbar nav a.active { color: #fff; border-bottom-color: #fff; }
+.navbar button { background: transparent; color: #fff; border-color: #fff; }
+
+button.danger { color: #b00020; border-color: #b00020; }
+
+/* phones */
+input, select { font-size: 16px; } /* stops iOS zooming into fields */
+
+@media (max-width: 600px) {
+  Body { font-size: 13px; }
+  .page { padding: 12px; }
+  .topbar { justify-content: space-between; margin-right: 20px; }
+  .navbar nav{ gap: 10px; }
+  .stat-value { font-size: 13px; }
+  .chart-card { padding: 8px; font-size: 8px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .tab { white-space: nowrap; }
+  .brand { font-size: 15px; }
+
+  .record-form { flex-direction: column; align-items: stretch; }
+  .record-form-actions { flex-direction: column; }
+  .record-form button.primary { width: 100%; }
+  .records { display: block; overflow-x: auto; white-space: nowrap; }
+  .flock-numbers { flex-wrap: wrap; gap: 12px 20px; }
+}

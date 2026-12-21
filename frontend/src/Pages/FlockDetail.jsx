@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
 import api from "../api/client";
 import EggsTab from "../components/EggsTab";
 import Stat from "../components/Stat";
@@ -8,7 +7,9 @@ import { formatMoney, formatNumber } from "../utils/format";
 import RecordTab from "../components/RecordTab";
 import { RECORD_TABS } from "../components/tabConfigs"; 
 import EggChart from "../components/EggChart";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
+  
 const TABS = [
   { key: "eggs", label: "Eggs", eggOnly: true },
   { key: "sales", label: "Bird Sales" },
@@ -23,7 +24,9 @@ export default function FlockDetail() {
   const [flock, setFlock] = useState(null);
   const [error, setError] = useState("");
   const [tab, setTab] = useState(null);
+    const [version, setVersion] = useState(0);
 
+  
   const loadFlock = useCallback(async () => {
     try {
       const { data } = await api.get(`/flocks/${id}/`);
@@ -36,7 +39,30 @@ export default function FlockDetail() {
   useEffect(() => {
     loadFlock();
   }, [loadFlock]);
-
+  function refresh() {
+    loadFlock();
+    setVersion((v) => v + 1);
+  }
+    async function handleDelete() {
+    const typed = window.prompt(
+      `This permanently deletes "${flock.name}" and all of its records ` +
+        `(eggs, deaths, sales, expenses and added birds).\n\n` +
+        `Type the flock name to confirm:`
+    );
+    if (typed === null) return;
+    if (typed.trim() !== flock.name) {
+      window.alert("The name didn't match, so nothing was deleted.");
+      return;
+    }
+    try {
+      await api.delete(`/flocks/${flock.id}/`);
+      navigate("/");
+    } catch (err) {
+      setActionError(readErrors(err, "Could not delete the flock."));
+    }
+  }
+  const navigate = useNavigate();
+  const [actionError, setActionError] = useState("");
   if (error) {
     return (
       <div className="page">
@@ -62,8 +88,13 @@ export default function FlockDetail() {
             {flock.breed_name} &middot; {isEgg ? "Egg chickens" : "Meat chickens"}
             {!flock.is_active && " · Inactive"}
           </div>
+        
         </div>
-        <Link to={`/flocks/${flock.id}/edit`} className="button">Edit flock</Link>
+              {actionError && <p className="error">{actionError}</p>}
+        <div className="actions">
+          <Link to={`/flocks/${flock.id}/edit`} className="button">Edit flock</Link>
+          <button type="button" className="danger" onClick={handleDelete}>Delete flock</button>
+        </div>
       </div>
 
       <div className="stats">
@@ -88,9 +119,10 @@ export default function FlockDetail() {
         Started with {formatNumber(flock.initial_count)}, added {formatNumber(flock.total_added)},
         died {formatNumber(flock.total_dead)}, sold {formatNumber(flock.total_sold)}.
       </p>
-
+          {isEgg && <EggChart flockId={flock.id} version={version} />}
       <div className="tabs">
         {visibleTabs.map((t) => (
+          
           <button
             key={t.key}
             type="button"

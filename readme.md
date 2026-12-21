@@ -2,7 +2,8 @@
 
 A poultry management web app for farmers. Track every flock's birds, eggs, sales, and expenses, and see profit per flock and for the whole farm. "Kuku zangu" is Swahili for "my chickens".
 
-![Kuku Zangu dashboard showing farm totals, flock profit charts, and an overview of eggs collected over time](Screenshot (85).png)
+![Dashboard]![alt text](<Screenshot (85).png>)
+
 
 ## Features
 
@@ -92,8 +93,8 @@ Record endpoints can be filtered by flock, for example `/api/sales/?flock=3`.
 
 ## Screenshots
 
-![Flock detail](docs/screenshots/flock-detail.png)
-![Mobile view](docs/screenshots/mobile.png)
+![Flock detail]![alt text](<Screenshot (86).png>)
+
 
 ## Possible next steps
 

@@ -7,7 +7,7 @@ import { readErrors } from "../utils/errors";
 import { formatMoney, formatNumber } from "../utils/format";
 import RecordTab from "../components/RecordTab";
 import { RECORD_TABS } from "../components/tabConfigs"; 
-
+import EggChart from "../components/EggChart";
 
 const TABS = [
   { key: "eggs", label: "Eggs", eggOnly: true },
@@ -68,10 +68,14 @@ export default function FlockDetail() {
 
       <div className="stats">
         <Stat label="Birds now" value={formatNumber(flock.current_birds)} />
+        <Stat label="Birds sold" value={formatNumber(flock.total_sold)} />
         {isEgg && <Stat label="Eggs collected" value={formatNumber(flock.total_eggs)} />}
+        {isEgg && <Stat label="Eggs sold" value={formatNumber(flock.total_eggs - flock.eggs_in_stock)} />}
         {isEgg && <Stat label="Eggs in stock" value={formatNumber(flock.eggs_in_stock)} />}
-        {isEgg && <Stat label="Egg remaining" value={formatNumber(flock.eggs_in_stock )} />} 
+
         <Stat label="Chicken sales" value={formatMoney(flock.sales_income)} />
+        {isEgg && <Stat label="Egg sales" value={formatMoney(flock.egg_sales_income)} />}
+
         <Stat label="Expenses" value={formatMoney(flock.total_expenses)} />
         <Stat
           label="Profit"

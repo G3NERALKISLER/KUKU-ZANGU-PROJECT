@@ -4,6 +4,7 @@ import api from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { formatMoney, formatNumber } from "../utils/format";
 import Stat from "../components/Stat";
+import ProfitChart from "../components/ProfitChart";
 
 
 function FlockCard({ flock }) {
@@ -76,7 +77,7 @@ export default function Dashboard() {
               negative={Number(data.totals.profit) < 0}
             />
           </div>
-
+          <ProfitChart flocks={data.flocks} />
           <h2>Your flocks ({data.totals.flock_count})</h2>
 
           {data.flocks.length === 0 ? (

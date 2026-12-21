@@ -93,9 +93,10 @@ Record endpoints can be filtered by flock, for example `/api/sales/?flock=3`.
 
 ## Screenshots
 
-![Flock detail]![alt text](<Screenshot (86).png>)
-
-
+### Flock detail
+[alt text](<Screenshot (86).png>)
+### Flock detail Mobile view
+![alt text](<Screenshot (87).png>)
 ## Possible next steps
 
 - Vaccination reminders based on a schedule

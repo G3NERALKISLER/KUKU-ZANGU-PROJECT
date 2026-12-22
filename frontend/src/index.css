@@ -126,7 +126,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 button.danger { color: #b00020; border-color: #b00020; }
 
 /* phones */
-input, select { font-size: 16px; } /* stops iOS zooming into fields */
+input, select { font-size: 15px; } /* stops iOS zooming into fields */
 
 @media (max-width: 600px) {
   Body { font-size: 13px; }

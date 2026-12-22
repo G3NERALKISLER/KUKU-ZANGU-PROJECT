@@ -8,7 +8,8 @@ export default function Layout() {
     <>
       <header className="navbar">
         <div className="navbar-inner">
-          <Link to="/" className="brand">KUKU ZANGU</Link>
+          <Link to="/" className="brand">KUKU ZANGU
+          <span className="brand-subtitle">  site</span></Link>
           <nav>
             <NavLink to="/" end>Dashboard</NavLink>
             <NavLink to="/flocks/new">Add flock</NavLink>

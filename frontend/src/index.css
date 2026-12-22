@@ -113,13 +113,15 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .chart-card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; margin: 16px 0; }
 .chart-card h3 { margin: 0 0 8px; font-size: 16px; }
 /* navigation bar */
-.navbar { background: #2e7d32; color: #fff; }
-.navbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.brand { color: #fff; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; margin-right: auto; font-size: 24px; }
-.navbar nav { display: flex; gap: 16px; }
+.navbar { background: #2e7d32; color: #fff; height:60px; justify-content:space-between;}
+.navbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; gap: 20px; flex-wrap: wrap;
+}
+.brand { color: #fff; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; margin-right: auto; font-size: 24px; margin-top: 10px; }
+.brand-subtitle { font-size: 14px; color: #cfe8d0; margin-left: 4px; font-weight: 400; }
+.navbar nav { display: flex; gap: 16px; margin-top: 10px; }
 .navbar nav a { color: #cfe8d0; text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
 .navbar nav a.active { color: #fff; border-bottom-color: #fff; }
-.navbar button { background: transparent; color: #fff; border-color: #fff; }
+.navbar button { background: transparent; color: #fff; border-color: #fff; margin-top: 2px; }
 
 button.danger { color: #b00020; border-color: #b00020; }
 

@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure-0895!igzca8q^ugexzx*o%@1i497l+!3pw)kc=wdj8&-lvp!o@
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "192.168.0.103",
+    "localhost",
+    "127.0.0.1",
+]
 
 
 # Application definition
@@ -63,6 +67,7 @@ SIMPLE_JWT = {
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",  # Vite dev server
     "http://localhost:3000",  # in case you use Create React App
+    "http://192.168.0.103:5173",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",

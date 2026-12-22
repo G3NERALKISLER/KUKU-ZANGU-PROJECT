@@ -33,6 +33,7 @@ KUKU ZANGU PROJECT/
   frontend/   React app (pages, components, API client)
 ```
 
+
 ## Running it locally
 
 ### Backend

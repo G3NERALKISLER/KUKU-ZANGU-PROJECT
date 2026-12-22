@@ -8,15 +8,18 @@ export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false)
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    setLoading(true);
     try {
       await login(username, password);
       navigate("/");
     } catch {
       setError("Wrong username or password.");
+      setLoading(false);
     }
   }
 
@@ -46,6 +49,7 @@ export default function Login() {
           />
         </div>
         <button type="submit" className="primary">Log in</button>
+        {loading && <p className="loading">Loading...</p>}
         <p className="auth-switch">
           New here? <Link to="/register">Create an account</Link>
         </p>

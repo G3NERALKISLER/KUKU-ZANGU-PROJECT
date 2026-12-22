@@ -8,6 +8,7 @@ export default function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ username: "", email: "", password: "" });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   function update(field) {
     return (e) => setForm({ ...form, [field]: e.target.value });
@@ -17,6 +18,7 @@ export default function Register() {
     e.preventDefault();
     setError("");
     try {
+      setLoading(true);
       await api.post("/auth/register/", form);
       await login(form.username, form.password);
       navigate("/");
@@ -24,6 +26,7 @@ export default function Register() {
       const data = err.response?.data;
       const first = data && Object.values(data).flat()[0];
       setError(first || "Could not create the account.");
+      setLoading(false);
     }
   }
 
@@ -52,6 +55,7 @@ export default function Register() {
           />
         </div>
         <button type="submit" className="primary">Sign up</button>
+        {loading && <p className="loading">Creating account please wait...</p>}
         <p className="auth-switch">
           Already have an account? <Link to="/login">Log in</Link>
         </p>
